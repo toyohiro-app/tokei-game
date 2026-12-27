@@ -1,0 +1,15 @@
+{
+  "name": "とけい よみゲーム",
+  "short_name": "とけい",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#48c2f9",
+  "theme_color": "#48c2f9",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

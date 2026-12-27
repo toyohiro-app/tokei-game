@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>とけい よみゲーム</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- 自分のファイル以外との通信をブラウザに禁止させる -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#48c2f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="とけい">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<dialog id="gate">
+  <form method="dialog">
+    <p><b>おうちの方へ</b><br><span id="gateQ"></span></p>
+    <input id="gateA" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="答え">
+    <p id="gateE" role="alert"></p>
+    <div class="row"><button type="button" class="pill" id="gateNo">やめる</button><button type="submit" class="pill dark" id="gateOk">ひらく</button></div>
+  </form>
+</dialog>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
