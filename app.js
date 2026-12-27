@@ -395,7 +395,7 @@ function parent() {
     <section class="panel"><h2>おうちの時刻</h2><p>平日の時刻を入れてください。問題と「いまの じこく」の案内に使います。</p>
       ${EV.map(e => `<label><span>${e.n}</span><input type="time" id="t-${e.id}" value="${hhmm(S.times[e.id])}" required></label>`).join('')}</section>
     ${S.kids.map((k, i) => `<section class="panel"><div class="row"><span class="kid" style="opacity:1">${animalSvg(k.sp)}</span><h2 style="margin:0">${SP[k.sp].n}の記録</h2></div>${report(k)}
-      ${Object.keys(k.days).length ? `<div class="row" style="margin-top:12px"><button class="pill" data-r="${i}">記録を消す</button></div>` : ''}</section>`).join('')}
+      <div class="row" style="margin-top:12px;flex-wrap:wrap">${Object.keys(k.days).length ? `<button class="pill" data-r="${i}">成績を消す</button>` : ''}${Object.keys(k.stk).length ? `<button class="pill" data-c="${i}">シールを消す</button>` : ''}</div></section>`).join('')}
     <section class="panel"><h2>音声</h2><label><span>問題を読み上げる</span><input type="checkbox" id="vo" ${S.voice ? 'checked' : ''}></label><p>音が出ないときは、iPhoneの消音モードと音量を確認してください。</p></section>
     <section class="panel"><h2>記録の保存場所</h2><p>時刻の設定と記録は、このiPhoneの中だけに保存します。外部には送りません。ホーム画面のアイコンを削除すると、記録も消えることがあります。</p></section>`, 'parent');
   $('#back').onclick = home;
@@ -403,8 +403,13 @@ function parent() {
   $('#vo').onchange = e => { S.voice = e.target.checked; save(); };
   app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
     const i = +b.dataset.r, k = S.kids[i];
-    if (!confirm(`${SP[k.sp].n}の成績の記録を消します。元に戻せません。シールは残ります。よろしいですか？`)) return;
+    if (!confirm(`${SP[k.sp].n}の成績を消します。元に戻せません。シールとおうちの時刻は残ります。よろしいですか？`)) return;
     S.kids[i] = { ...newKid(k.sp, k.lv), stk: k.stk, seen: k.seen }; save(); parent();
+  });
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    const k = S.kids[+b.dataset.c];
+    if (!confirm(`${SP[k.sp].n}のシール（${Object.keys(k.stk).length}種類）を全部消します。元に戻せません。成績とおうちの時刻は残ります。よろしいですか？`)) return;
+    k.stk = {}; save(); parent();
   });
 }
 
